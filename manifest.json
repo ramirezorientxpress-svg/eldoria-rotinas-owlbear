@@ -1,7 +1,6 @@
-
 {
   "name": "Eldória — Rotinas de NPCs",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "manifest_version": 1,
   "description": "Rotinas de NPCs sincronizadas ao relógio de jogo.",
   "author": "Eldória",
@@ -9,7 +8,7 @@
   "action": {
     "title": "Rotinas de NPCs",
     "icon": "https://ramirezorientxpress-svg.github.io/eldoria-rotinas-owlbear/icon.svg",
-    "popover": "https://ramirezorientxpress-svg.github.io/eldoria-rotinas-owlbear/index.html",
+    "popover": "https://ramirezorientxpress-svg.github.io/eldoria-rotinas-owlbear/rotinas-v012.html",
     "height": 650,
     "width": 350
   },
