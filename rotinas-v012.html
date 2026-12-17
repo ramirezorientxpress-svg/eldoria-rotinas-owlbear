@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eldória — Rotinas</title><link rel="stylesheet" href="./style.css"></head>
+<body><main><header><img src="./icon.svg" alt=""><div><h1>Rotinas de NPCs</h1><small>Eldória · Protótipo 0.1.2</small></div></header>
+<p id="status" role="status">Conectando ao Owlbear…</p>
+<div id="panel" hidden>
+<section><h2>Relógio de jogo</h2><div class="clock" id="clock">—</div><p id="source">OwlClock ainda não vinculado.</p>
+<details id="cal"><summary>Calibrar OwlClock</summary><p>Defina 08:00 no OwlClock. Volte aqui e registre A. Depois ajuste para 09:07 e registre B.</p>
+<button id="a">Registrar A · 08:00</button><button id="b">Registrar B · 09:07</button>
+<label for="mapping">Campo de relógio detectado</label><select id="mapping"><option value="">Nenhum</option></select><button id="saveMapping">Vincular campo selecionado</button></details>
+</section>
+<section><h2>Catalia Cobronia</h2><p id="token">Nenhum token vinculado.</p><button id="register">Escolher token na cena</button>
+<p>Pause a rotina. Mova o token para cada posição no mapa e clique no botão correspondente.</p>
+<div class="positions"><button data-anchor="bar">Balcão <span id="bar">○</span></button><button data-anchor="kitchen">Cozinha <span id="kitchen">○</span></button><button data-anchor="hall">Salão <span id="hall">○</span></button></div>
+<p id="activity">Rotina ainda não aplicada.</p>
+<button class="primary" id="enable">Ativar rotina</button><button id="apply">Aplicar horário atual</button>
+<label for="manual">Teste manual (sem alterar OwlClock)</label><div class="inline"><input id="manual" type="time" value="08:00"><button id="manualApply">Testar</button></div>
+<button id="restore">Pausar e tornar token visível</button>
+</section>
+<details><summary>Horários da Catalia</summary><ul id="routine"></ul><p>Nos períodos fora da taverna, o token fica oculto aos jogadores nesta cena. A entrega excepcional às 03:30 permanece manual.</p></details>
+</div></main><script type="module" src="./app-v012.mjs"></script></body></html>
