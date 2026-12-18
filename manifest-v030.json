@@ -1,0 +1,16 @@
+{
+  "name": "Eldória — Rotinas de NPCs 0.3",
+  "version": "0.3.0",
+  "manifest_version": 1,
+  "description": "Rotinas individuais, presença entre cenas e localização de NPCs de Eldória.",
+  "author": "Eldória",
+  "icon": "https://ramirezorientxpress-svg.github.io/eldoria-rotinas-owlbear/icon-v030.svg",
+  "action": {
+    "title": "Eldória — NPCs 0.3",
+    "icon": "https://ramirezorientxpress-svg.github.io/eldoria-rotinas-owlbear/icon-v030.svg",
+    "popover": "https://ramirezorientxpress-svg.github.io/eldoria-rotinas-owlbear/rotinas-v030.html",
+    "height": 690,
+    "width": 365
+  },
+  "background_url": "https://ramirezorientxpress-svg.github.io/eldoria-rotinas-owlbear/background-v030.html"
+}

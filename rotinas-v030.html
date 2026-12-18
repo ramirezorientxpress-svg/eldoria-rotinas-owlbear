@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eldória — NPCs 0.3</title><link rel="stylesheet" href="./style-v030.css"></head>
+<body><main><header><img src="./icon-v030.svg" alt=""><div><h1>Rotinas de NPCs</h1><small>Eldória · 0.3.0</small></div></header>
+<p id="status" role="status">Conectando ao Owlbear…</p>
+<details id="cloud-box" open hidden><summary>Banco de dados · Supabase</summary>
+<section>
+<form id="login-form" hidden><label for="auth-email">E-mail do mestre</label><input id="auth-email" type="email" autocomplete="username" required><label for="auth-password">Senha do mestre</label><input id="auth-password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Entrar</button><p>Use a conta criada em Authentication → Users no Supabase.</p></form>
+<div id="cloud-controls" hidden><h2 id="cloud-count">Carregando…</h2><p id="cloud-detail"></p><p id="cloud-mode"></p><button id="migrate" class="primary" hidden>Copiar NPCs antigos para a nuvem</button>
+<div id="activation-check"><label class="confirm"><input id="confirm-old-off" type="checkbox"> Confirmei que a extensão 0.2.0 está desativada nesta sala.</label><button id="activate-cloud" class="primary" hidden>Ativar automação na nuvem</button></div>
+<button id="pause-cloud" hidden>Pausar automação neste navegador</button><button id="refresh-data" hidden>Atualizar dados</button><button id="check-cloud">Verificar conexão</button><button id="logout">Sair da conta</button></div></section></details>
+<div id="panel" hidden>
+<div class="top"><div><small>Horário em jogo</small><div id="clock" class="clock">—</div></div><div id="clock-info" class="chip">Aguardando OwlClock</div></div>
+<section><h2>Cena atual</h2><p id="scene-info">Nenhuma cena registrada.</p><label for="scene-name">Nome da cena</label><input id="scene-name" placeholder="Ex.: Taverna — térreo" maxlength="70"><button id="register-scene">Registrar / salvar nome da cena</button></section>
+<section><h2>NPCs cadastrados</h2><label for="npc-list">Escolher NPC</label><select id="npc-list"><option value="">Nenhum</option></select><div class="inline"><input id="new-npc" placeholder="Nome de um novo NPC" maxlength="60"><button id="create-npc">Cadastrar</button></div>
+<button id="import-legacy">Importar Catalia da versão 0.1</button>
+<details><summary>Localização atual dos NPCs</summary><ul id="locations-now"></ul></details></section>
+<div id="npc-panel" hidden>
+<section><h2 id="npc-title">NPC</h2><div id="npc-where" class="location"></div><p id="npc-mode"></p>
+<div class="buttons"><button id="auto" class="primary">Ativar rotina</button><button id="hold">Manter no local atual</button><button id="absent">Ausência temporária</button><button id="draft">Modo configuração</button><button id="apply">Aplicar agora</button></div>
+<p id="missing"></p></section>
+<section><h2>Vínculo nesta cena</h2><p id="binding-info"></p><button id="refresh-tokens">Listar personagens no mapa</button><label for="token-list">Token deste NPC na cena</label><select id="token-list"><option value="">Escolha um token</option></select><button id="bind-token">Confirmar token</button><button id="show-token">Mostrar token para configurar</button>
+<p>Use uma representação do mesmo NPC em cada cena que ele frequenta. Escolha o token e confirme apenas uma vez por cena.</p>
+</section>
+<section><h2>Locais do NPC</h2><div id="local-catalog"></div><label for="new-place">Adicionar local</label><div class="inline"><input id="new-place" placeholder="Ex.: Casa — quarto" maxlength="60"><button id="create-place">Adicionar</button></div>
+<label for="place-list">Local a posicionar nesta cena</label><select id="place-list"></select><p>Em modo configuração, mova o token para a posição desejada e volte ao painel.</p><button id="save-anchor" class="primary">Salvar posição atual</button></section>
+<section><h2>Horários diários</h2><p>Cada horário inicia um período que dura até o próximo, inclusive ao atravessar a meia-noite. Escolha “Ausente” se o NPC estiver fora das cenas.</p><div id="schedule-rows"></div><div class="buttons"><button id="add-row">Adicionar horário</button><button id="save-schedule" class="primary">Salvar horários</button></div></section>
+</div></div></main><script>window.addEventListener("error",function(e){if(e.target&&e.target.tagName==="SCRIPT")document.getElementById("status").textContent="Falha ao carregar a extensão. Verifique a conexão e reabra o painel.";},true);</script><script type="module" src="./app-v030.mjs"></script></body></html>
