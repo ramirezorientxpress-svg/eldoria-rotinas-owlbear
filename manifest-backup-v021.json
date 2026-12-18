@@ -1,0 +1,15 @@
+{
+  "name": "Eldória — Backup e diagnóstico",
+  "version": "0.2.1",
+  "manifest_version": 1,
+  "description": "Exportação e diagnóstico somente leitura das rotinas de NPCs de Eldória.",
+  "author": "Eldória",
+  "icon": "https://ramirezorientxpress-svg.github.io/eldoria-rotinas-owlbear/icon-v020.svg",
+  "action": {
+    "title": "Eldória — Backup",
+    "icon": "https://ramirezorientxpress-svg.github.io/eldoria-rotinas-owlbear/icon-v020.svg",
+    "popover": "https://ramirezorientxpress-svg.github.io/eldoria-rotinas-owlbear/backup-v021.html",
+    "height": 630,
+    "width": 350
+  }
+}

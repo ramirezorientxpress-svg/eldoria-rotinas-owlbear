@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eldória — Backup</title>
+<style>
+:root{color-scheme:dark;font:14px system-ui,sans-serif;color:#f7f4fb;background:#20212e}*{box-sizing:border-box}
+body{margin:0;padding:14px;overflow-wrap:anywhere}h1{font-size:21px;margin:0 0 6px}p{margin:8px 0;line-height:1.45}
+small,.muted{color:#c5c4d2}section{border:1px solid #454654;border-radius:12px;background:#2b2d3d;padding:12px;margin:12px 0}
+button{background:#c6a4f8;border:0;border-radius:9px;padding:12px;font:inherit;font-weight:700;color:#211c2b;width:100%;margin:5px 0;cursor:pointer}button.secondary{background:#38394b;color:#faf7ff;border:1px solid #57586c}button:disabled{opacity:.46;cursor:default}
+#status{padding:10px;background:#363747;border-radius:9px;color:#f2df96}#count{font-size:26px;font-weight:750;color:#c6a4f8}#bytes{font-weight:700}textarea{width:100%;height:100px;border:1px solid #55566b;border-radius:8px;background:#1e202c;color:#fff;padding:8px;font:12px monospace;resize:vertical}progress{width:100%;accent-color:#c6a4f8}summary{cursor:pointer}ul{padding-left:20px}li{padding:3px 0}
+</style>
+</head>
+<body>
+<h1>Backup das rotinas</h1>
+<small>Eldória · diagnóstico 0.2.1 · somente leitura</small>
+<p id="status" role="status" aria-live="polite">Aguardando conexão com o Owlbear...</p>
+<section>
+<div id="count">— NPCs</div><p>Metadados da sala (estimativa): <span id="bytes">—</span></p>
+<progress id="usage" value="0" max="16384"></progress>
+<small>Limite documentado: 16 KB para toda a sala. Inclui outras extensões, que não serão copiadas.</small>
+<p id="npcbytes"></p><p id="scene"></p>
+<details><summary>NPCs encontrados</summary><ul id="names"></ul></details>
+</section>
+<button id="refresh" disabled>Atualizar leitura</button>
+<button id="download" disabled>Baixar backup JSON</button>
+<button class="secondary" id="copy" disabled>Copiar backup</button>
+<details id="manual"><summary>JSON para cópia manual</summary>
+<p>Se o download ou a área de transferência estiverem bloqueados, selecione e copie todo o texto.</p>
+<textarea id="json" readonly aria-label="Conteúdo do backup JSON"></textarea>
+</details>
+<p class="muted">Nenhum cadastro, token, horário ou metadado será alterado. O arquivo contém as rotinas globais e os vínculos da cena aberta; os vínculos das outras cenas permanecem gravados no Owlbear.</p>
+<script type="module">
+import OBR from "https://esm.sh/@owlbear-rodeo/sdk@3.1.0";
+const PREFIX="br.eldoria.npc-routines/v2/npc/";
+const SCENE="br.eldoria.npc-routines/v2/scene";
+const $=id=>document.getElementById(id);
+const bytes=data=>new TextEncoder().encode(JSON.stringify(data)).length;
+const stat=msg=>{$("status").textContent=msg};
+let snapshot=null,busy=false;
+function setControls(enabled){
+ for(const id of ["download","copy"])$(id).disabled=!enabled;
+}
+async function readBackup(){
+ if(busy)return;busy=true;snapshot=null;setControls(false);$("refresh").disabled=true;
+ stat("Lendo os dados, sem alterar nada...");
+ try{
+  if(await OBR.player.getRole()!=="GM")throw new Error("Entre como mestre para exportar as rotinas.");
+  const room=await OBR.room.getMetadata();
+  const entries=Object.entries(room||{}).filter(([k,v])=>k.startsWith(PREFIX)&&v&&typeof v.id==="string"&&k===PREFIX+v.id);
+  entries.sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name),"pt-BR"));
+  const records=Object.fromEntries(entries),sceneReady=await OBR.scene.isReady();
+  const scene=sceneReady?(await OBR.scene.getMetadata())[SCENE]||null:null;
+  const roomBytes=bytes(room),npcBytes=bytes(records);
+  const data={format:"eldoria-npc-backup",schemaVersion:2,createdAt:new Date().toISOString(),npcCount:entries.length,roomMetadataBytesApprox:roomBytes,npcMetadataBytes:npcBytes,records,activeScene:scene};
+  const json=JSON.stringify(data,null,2);
+  // Verify serialization before enabling export.
+  const roundtrip=JSON.parse(json);
+  if(Object.keys(roundtrip.records).length!==entries.length)throw Error("Falha de verificação do backup.");
+  snapshot={json,count:entries.length};
+  $("json").value=json;
+  $("count").textContent=entries.length+" NPCs";
+  $("bytes").textContent=roomBytes.toLocaleString("pt-BR")+" bytes / 16 KB";
+  $("usage").value=Math.min(16384,roomBytes);
+  $("npcbytes").textContent="Rotinas de Eldória: "+npcBytes.toLocaleString("pt-BR")+" bytes.";
+  $("scene").textContent="Cena atual: "+(scene?.name||"não registrada");
+  $("names").replaceChildren(...entries.map(([,npc])=>{const li=document.createElement("li");li.textContent=npc.name;return li}));
+  setControls(entries.length>0);
+  stat(entries.length?"Leitura concluída. Confira a quantidade e baixe o backup.":"Nenhum NPC encontrado nesta sala. Verifique se está na sala correta.");
+ }catch(e){stat("Atenção: "+(e?.message||String(e)))}finally{busy=false;$("refresh").disabled=false}
+}
+$("refresh").onclick=()=>void readBackup();
+$("download").onclick=()=>{
+ if(!snapshot)return;
+ const blob=new Blob([snapshot.json],{type:"application/json"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="Eldoria_Backup_NPCs_"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ stat("Download solicitado. Confira o arquivo na pasta Downloads do aparelho. Se estiver bloqueado, use Copiar backup.");
+};
+$("copy").onclick=async()=>{
+ if(!snapshot)return;
+ try{await navigator.clipboard.writeText(snapshot.json);stat("Backup copiado. Cole em um arquivo de texto ou envie-o ao ChatGPT.")}
+ catch{$("manual").open=true;$("json").focus();$("json").select();$("json").setSelectionRange(0,$("json").value.length);stat("Toque e segure o texto selecionado, escolha Copiar e salve o conteúdo completo.")}
+};
+OBR.onReady(()=>void readBackup());
+</script>
+</body></html>
